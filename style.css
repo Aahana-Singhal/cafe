@@ -1,0 +1,64 @@
+/* GENERAL STYLING */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background-color: #f5f0dc; min-height: 100vh; display: flex; flex-direction: column; font-family: Arial, sans-serif; }
+
+/* NAVBAR */
+.navbar { width: 100%; min-height: 55px; padding: 10px 30px; display: flex; align-items: center; justify-content: space-between; background: #fbfaf7; position: sticky; top: 0; z-index: 1000; }
+.navbar-name { font-family: Georgia, serif; font-size: 23px; font-weight: bold; color: black; text-decoration: none; }
+.navbar-name span { color: #80530d; }
+.call-link { color: #525966; font-size: 13px; text-decoration: none; font-weight: bold; }
+.call-link span { color: #80530d; }
+
+/* MAIN CONTENT */
+main { flex: 1; width: 100%; max-width: 1200px; margin: auto; padding: 25px 20px; }
+.menu-intro { width: 60%; margin: 0 auto 30px; padding: 14px; background: black; color: gold; text-align: center; border: 2px solid gold; border-radius: 10px; }
+.menu-intro .eyebrow, .menu-intro .intro-copy { display: block; }
+.menu-intro { background: #efe3c9; color: #59432c; border: 1px solid #d8c6a5; box-shadow: 0 5px 16px rgba(91, 68, 39, .08); }
+.menu-intro { width: min(60%, 560px); margin-bottom: 24px; padding: 12px 16px; }
+.menu-intro .eyebrow { color: #9a5839; font-size: 10px; font-weight: bold; letter-spacing: .15em; }
+.menu-intro h1 { margin-top: 3px; font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif; font-size: 28px; line-height: 1.15; font-weight: 600; letter-spacing: .08em; }
+.menu-intro .intro-copy { margin-top: 4px; color: #76654f; font: 13px Georgia, serif; }
+.menu-intro h1 em { font-style: normal; }
+
+/* MENU SECTIONS */
+.menu-sections { display: flex; flex-direction: column; align-items: stretch; gap: 25px; width: 100%; }
+.category-heading { display: block; margin-bottom: 12px; }
+.category-number, .category-rule { display: none; }
+.category-heading h2 { display: block; width: fit-content; min-width: 180px; background: #efe3c9; color: #59432c; padding: 12px 25px; margin-bottom: 12px; border: 1px solid #d8c6a5; border-radius: 8px; font: 600 23px "Palatino Linotype", "Book Antiqua", Georgia, serif; text-align: center; box-shadow: 0 4px 12px rgba(91, 68, 39, .07); }
+.items { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 15px; width: 100%; }
+.menu-item { min-width: 0; overflow: hidden; background: #e4c68b; color: #3d3328; border: 1px solid #92784b; border-radius: 12px; text-align: center; box-shadow: 0 4px 12px rgba(73, 55, 34, .08); transition: .3s ease; }
+.menu-item img { display: block; width: 100%; aspect-ratio: 4 / 3; height: auto; object-fit: cover; object-position: center; background: #d8c7a7; }
+.item-info { min-height: 58px; padding: 10px; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.item-info h3 { font: 600 15px "Trebuchet MS", Arial, sans-serif; }
+.price { flex: 0 0 auto; color: #9a5839; font-size: 14px; font-weight: bold; white-space: nowrap; }
+.menu-item:hover { background: #f7efdf; color: #3d3328; transform: translateY(-4px); box-shadow: 0 8px 18px rgba(73, 55, 34, .14); }
+
+/* FOOTER */
+.site-footer { width: 100%; background: #e8e4f2; padding: 25px 6%; margin-top: auto; }
+.footer-top, .copyright { max-width: 1100px; margin-left: auto; margin-right: auto; }
+.footer-top { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.footer-name { color: black; font-family: Georgia, serif; text-decoration: none; }
+.footer-name span { color: #80530d; }
+.footer-top p { color: black; }
+.back-to-top { color: #80530d; text-decoration: none; font-weight: bold; }
+.back-to-top:hover { text-decoration: underline; }
+.copyright { color: black; margin-top: 15px; font-size: 13px; }
+
+@media (max-width: 800px) {
+    main { padding: 20px 15px; }
+    .items { gap: 10px; }
+    .item-info { padding: 9px 6px; }
+    .item-info h3 { font-size: 13px; }
+}
+@media (max-width: 600px) {
+    .navbar { padding: 12px 15px; }
+    .navbar-name { font-size: 20px; }
+    .menu-intro { width: 90%; }
+    .menu-sections { gap: 22px; }
+    .category-heading h2 { min-width: 140px; font-size: 19px; }
+    .items { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .item-info { min-height: 54px; }
+    .footer-top { flex-direction: column; align-items: flex-start; gap: 12px; }
+}
+@media (max-width: 350px) { .items { grid-template-columns: 1fr; } }
