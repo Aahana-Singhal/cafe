@@ -27,11 +27,16 @@ main { flex: 1; width: 100%; max-width: 1200px; margin: auto; padding: 25px 20px
 .category-number, .category-rule { display: none; }
 .category-heading h2 { display: block; width: fit-content; min-width: 180px; background: #efe3c9; color: #59432c; padding: 12px 25px; margin-bottom: 12px; border: 1px solid #d8c6a5; border-radius: 8px; font: 600 23px "Palatino Linotype", "Book Antiqua", Georgia, serif; text-align: center; box-shadow: 0 4px 12px rgba(91, 68, 39, .07); }
 .items { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 15px; width: 100%; }
-.menu-item { min-width: 0; overflow: hidden; background: #e4c68b; color: #3d3328; border: 1px solid #92784b; border-radius: 12px; text-align: center; box-shadow: 0 4px 12px rgba(73, 55, 34, .08); transition: .3s ease; }
+.menu-item { min-width: 0; overflow: hidden; display: flex; flex-direction: column; background: #e4c68b; color: #3d3328; border: 1px solid #92784b; border-radius: 12px; text-align: center; box-shadow: 0 4px 12px rgba(73, 55, 34, .08); transition: .3s ease; }
 .menu-item img { display: block; width: 100%; aspect-ratio: 4 / 3; height: auto; object-fit: cover; object-position: center; background: #d8c7a7; }
-.item-info { min-height: 58px; padding: 10px; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-.item-info h3 { font: 600 15px "Trebuchet MS", Arial, sans-serif; }
-.price { flex: 0 0 auto; color: #9a5839; font-size: 14px; font-weight: bold; white-space: nowrap; }
+.item-info { flex: 1; padding: 12px; display: flex; flex-direction: column; align-items: stretch; gap: 7px; }
+.item-info h3 { font: 600 15px/1.3 "Trebuchet MS", Arial, sans-serif; }
+.item-info p { min-height: 34px; color: #6f5b43; font: 12px/1.4 Georgia, serif; }
+.item-actions { display: flex; flex-direction: column; align-items: stretch; gap: 7px; margin-top: auto; }
+.price { color: #77442f; font-size: 14px; font-weight: bold; white-space: nowrap; }
+.cart-button { width: 100%; padding: 9px 10px; border: 0; border-radius: 6px; background: #765238; color: #fffaf0; font: 700 12px Arial, sans-serif; cursor: pointer; transition: background .2s ease, transform .2s ease; }
+.cart-button:hover { background: #593d29; transform: translateY(-1px); }
+.cart-button:focus-visible { outline: 3px solid #b87952; outline-offset: 2px; }
 .menu-item:hover { background: #f7efdf; color: #3d3328; transform: translateY(-4px); box-shadow: 0 8px 18px rgba(73, 55, 34, .14); }
 
 /* FOOTER */
@@ -48,7 +53,7 @@ main { flex: 1; width: 100%; max-width: 1200px; margin: auto; padding: 25px 20px
 @media (max-width: 800px) {
     main { padding: 20px 15px; }
     .items { gap: 10px; }
-    .item-info { padding: 9px 6px; }
+    .item-info { padding: 10px 8px; }
     .item-info h3 { font-size: 13px; }
 }
 @media (max-width: 600px) {
@@ -58,7 +63,7 @@ main { flex: 1; width: 100%; max-width: 1200px; margin: auto; padding: 25px 20px
     .menu-sections { gap: 22px; }
     .category-heading h2 { min-width: 140px; font-size: 19px; }
     .items { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .item-info { min-height: 54px; }
+    .item-info { padding: 10px 8px; }
     .footer-top { flex-direction: column; align-items: flex-start; gap: 12px; }
 }
 @media (max-width: 350px) { .items { grid-template-columns: 1fr; } }
