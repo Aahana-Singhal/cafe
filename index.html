@@ -201,14 +201,13 @@
 
         </div>
 
-        <!-- STATIC CART CARD -->
-
-        <section class="cart-section">
+        <section class="cart-section" id="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cart-title" aria-hidden="true" hidden>
+            <button type="button" class="cart-close" aria-label="Close cart">×</button>
 
             <div class="cart-header">
                 <div>
                     <span class="cart-eyebrow">YOUR SELECTION</span>
-                    <h2>Your Cart</h2>
+                    <h2 id="cart-title">Your Cart</h2>
                 </div>
 
                 <span class="cart-count">0 items</span>
@@ -257,6 +256,13 @@
         </section>
 
     </main>
+
+    <div class="cart-backdrop" hidden></div>
+    <aside class="cart-summary-bar" aria-label="Cart summary" hidden>
+        <span class="sticky-cart-count">0 items</span>
+        <span class="sticky-cart-subtotal">₹0</span>
+        <button type="button" class="view-cart-button">View Cart</button>
+    </aside>
 
     <footer class="site-footer">
         <div class="footer-top">

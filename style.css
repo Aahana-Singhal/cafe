@@ -49,16 +49,38 @@ main { flex: 1; width: 100%; max-width: 1200px; margin: auto; padding: 25px 20px
 .quantity-value { min-width: 18px; font-weight: bold; }
 .menu-item:hover { background: #f7efdf; color: #3d3328; transform: translateY(-4px); box-shadow: 0 8px 18px rgba(73, 55, 34, .14); }
 
-/* STATIC CART CARD */
-
+/* CART PANEL AND STICKY SUMMARY */
+.cart-section[hidden], .cart-backdrop[hidden], .cart-summary-bar[hidden] { display: none; }
+.cart-backdrop { position: fixed; inset: 0; z-index: 1100; background: rgba(30, 24, 18, .48); }
 .cart-section {
-    width: min(100%, 850px);
-    margin: 55px auto 5px;
+    position: fixed;
+    z-index: 1101;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(850px, calc(100vw - 32px));
+    max-height: min(85vh, 760px);
+    overflow-y: auto;
+    margin: 0;
     padding: 25px 27px;
     background: #fbf8ef;
     border: 1px solid #d9cdb5;
     border-radius: 15px;
-    box-shadow: 0 5px 18px rgba(91, 68, 39, .08);
+    box-shadow: 0 16px 55px rgba(40, 30, 20, .25);
+}
+.cart-close { position: absolute; top: 14px; right: 16px; width: 36px; height: 36px; border: 0; border-radius: 50%; background: #efe3c9; color: #59432c; font: 26px/1 Arial, sans-serif; cursor: pointer; }
+.cart-close:hover { background: #e2d0ae; }
+.cart-summary-bar { position: fixed; z-index: 1000; right: 0; bottom: 0; left: 0; display: flex; align-items: center; gap: 12px; padding: 13px max(20px, calc((100vw - 1100px) / 2)); background: #fbf8ef; border-top: 1px solid #d9cdb5; box-shadow: 0 -5px 20px rgba(50, 38, 24, .12); color: #59432c; }
+.sticky-cart-count { font-weight: 700; }
+.sticky-cart-subtotal { font-weight: 700; }
+.view-cart-button { margin-left: auto; padding: 11px 24px; border: 0; border-radius: 7px; background: #765238; color: #fffaf0; font: 700 14px Arial, sans-serif; cursor: pointer; }
+.view-cart-button:hover { background: #593d29; }
+.cart-close:focus-visible, .view-cart-button:focus-visible { outline: 3px solid #b87952; outline-offset: 3px; }
+body.cart-open { overflow: hidden; }
+body:has(.cart-summary-bar:not([hidden])) .site-footer { padding-bottom: 90px; }
+
+.cart-section {
+    width: min(850px, calc(100vw - 32px));
 }
 
 .cart-header {
@@ -193,9 +215,11 @@ main { flex: 1; width: 100%; max-width: 1200px; margin: auto; padding: 25px 20px
     .item-info { padding: 10px 8px; }
 
     .cart-section {
-        margin-top: 40px;
         padding: 20px 15px;
     }
+
+    .cart-summary-bar { gap: 10px; padding: 11px 14px; }
+    .view-cart-button { padding: 10px 16px; }
 
     .cart-header h2 {
         font-size: 25px;
