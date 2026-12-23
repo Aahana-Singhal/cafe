@@ -37,7 +37,16 @@ main { flex: 1; width: 100%; max-width: 1200px; margin: auto; padding: 25px 20px
 .price { color: #77442f; font-size: 14px; font-weight: bold; white-space: nowrap; }
 .cart-button { width: 100%; padding: 9px 10px; border: 0; border-radius: 6px; background: #765238; color: #fffaf0; font: 700 12px Arial, sans-serif; cursor: pointer; transition: background .2s ease, transform .2s ease; }
 .cart-button:hover { background: #593d29; transform: translateY(-1px); }
+.cart-button:disabled { opacity: .5; cursor: not-allowed; transform: none; }
 .cart-button:focus-visible { outline: 3px solid #b87952; outline-offset: 2px; }
+.quantity-controls { display: flex; align-items: center; justify-content: center; gap: 12px; }
+.quantity-controls[hidden], .cart-button[hidden] { display: none; }
+.product-cart-control { width: 100%; }
+.quantity-button { width: 34px; height: 34px; border: 0; border-radius: 6px; background: #765238; color: #fffaf0; font: 700 18px Arial, sans-serif; cursor: pointer; }
+.quantity-button:hover:not(:disabled) { background: #593d29; }
+.quantity-button:disabled { opacity: .45; cursor: not-allowed; }
+.quantity-button:focus-visible { outline: 3px solid #b87952; outline-offset: 2px; }
+.quantity-value { min-width: 18px; font-weight: bold; }
 .menu-item:hover { background: #f7efdf; color: #3d3328; transform: translateY(-4px); box-shadow: 0 8px 18px rgba(73, 55, 34, .14); }
 
 /* STATIC CART CARD */
@@ -99,6 +108,14 @@ main { flex: 1; width: 100%; max-width: 1200px; margin: auto; padding: 25px 20px
     font: 16px Georgia, serif;
     text-align: center;
 }
+
+.cart-item-row { display: flex; justify-content: space-between; gap: 15px; padding: 10px 5px; color: #59432c; border-bottom: 1px solid #e1d8c8; font-size: 14px; }
+.cart-item-row > span:last-child { white-space: nowrap; font-weight: bold; }
+.cart-item-quantity { color: #8a7965; }
+.cart-row-actions { display: inline-flex; align-items: center; gap: 9px; }
+.cart-quantity-button { width: 25px; height: 25px; border: 0; border-radius: 5px; background: #765238; color: #fffaf0; font: 700 16px Arial, sans-serif; cursor: pointer; }
+.cart-quantity-button:hover:not(:disabled) { background: #593d29; }
+.cart-quantity-button:disabled { opacity: .45; cursor: not-allowed; }
 
 .bill-summary {
     margin-top: 15px;
