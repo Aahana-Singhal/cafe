@@ -91,6 +91,6 @@ function renderCart() {
     const billRows = document.querySelectorAll(".bill-row span:last-child");
     billRows[0].textContent = formatRupees(subtotal);
     billRows[1].textContent = formatRupees(gst);
-    billRows[2].textContent = formatRupees(0);
-    billRows[3].textContent = formatRupees(subtotal + gst);
+    billRows[2].textContent = formatRupees(50);
+    billRows[3].textContent = formatRupees(subtotal + gst + 50);
 }
