@@ -198,6 +198,9 @@ body:has(.cart-summary-bar:not([hidden])) .site-footer { padding-bottom: 90px; }
 .back-to-top:hover { text-decoration: underline; }
 .copyright { color: black; margin-top: 15px; font-size: 13px; }
 
+
+
+
 @media (max-width: 800px) {
     main { padding: 20px 15px; }
     .items { gap: 10px; }
